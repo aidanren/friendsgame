@@ -459,10 +459,8 @@ function updateStats() {
   const high = Number(localStorage.getItem("friendsHighScore") || 0);
   if (correct > high) localStorage.setItem("friendsHighScore", correct);
 
-  document.getElementById("high-score").innerText = localStorage.getItem("friendsHighScore");
-  const today = new Date().toLocaleDateString();
-  localStorage.setItem("friendsLastPlayed", today);
-  document.getElementById("last-played").innerText = today;
+  document.getElementById("high-score").innerText = localStorage.getItem("friendsHighScore") || 0;
+  document.getElementById("last-played").innerText = localStorage.getItem("friendsLastPlayed") || "-";
 }
 
 function nextEpisode() {
@@ -498,6 +496,7 @@ document.getElementById("submit-btn").onclick = () => {
     feedback.innerText = `Incorrect. Season ${currentEpisode.season} Episode ${currentEpisode.episode}`;
   }
 
+  localStorage.setItem("friendsLastPlayed", new Date().toLocaleDateString());
   updateStats();
 
   setTimeout(() => {
